@@ -1,0 +1,156 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 150px;
+    background-color: black;
+    color: lime;
+    overflow: hidden;
+}
+
+h1 {
+    transition: 0.3s;
+    position: relative;
+    display: inline-block;
+}
+
+/* ── triggered by .glitch on body ── */
+
+body.glitch {
+    animation: bodyShake 0.15s steps(1) infinite;
+}
+
+/* scanlines */
+body.glitch::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 998;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,255,0,0.06) 2px,
+        rgba(0,255,0,0.06) 4px
+    );
+}
+
+/* full screen color flash strips */
+body.glitch::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    animation: screenTear 0.2s steps(1) infinite;
+}
+
+@keyframes bodyShake {
+    0%   { transform: translate(0, 0); }
+    15%  { transform: translate(-6px, 2px); }
+    30%  { transform: translate(6px, -2px); }
+    45%  { transform: translate(-3px, 4px); }
+    60%  { transform: translate(5px, -3px); }
+    75%  { transform: translate(-4px, 1px); }
+    90%  { transform: translate(3px, 3px); }
+    100% { transform: translate(0, 0); }
+}
+
+@keyframes screenTear {
+    0%   { 
+        background: linear-gradient(
+            to bottom,
+            transparent 0%, transparent 20%,
+            rgba(255,0,60,0.12) 20%, rgba(255,0,60,0.12) 22%,
+            transparent 22%, transparent 55%,
+            rgba(0,247,255,0.10) 55%, rgba(0,247,255,0.10) 58%,
+            transparent 58%
+        );
+        transform: translate(0);
+    }
+    20%  { 
+        background: linear-gradient(
+            to bottom,
+            transparent 0%, transparent 40%,
+            rgba(0,247,255,0.15) 40%, rgba(0,247,255,0.15) 43%,
+            transparent 43%, transparent 70%,
+            rgba(255,0,60,0.10) 70%, rgba(255,0,60,0.10) 73%,
+            transparent 73%
+        );
+        transform: translate(-8px, 0);
+    }
+    40%  { 
+        background: transparent;
+        transform: translate(8px, 0);
+    }
+    60%  { 
+        background: linear-gradient(
+            to bottom,
+            transparent 0%, transparent 10%,
+            rgba(255,0,60,0.18) 10%, rgba(255,0,60,0.18) 13%,
+            transparent 13%, transparent 80%,
+            rgba(0,247,255,0.12) 80%, rgba(0,247,255,0.12) 84%,
+            transparent 84%
+        );
+        transform: translate(5px, -4px);
+    }
+    80%  { 
+        background: transparent;
+        transform: translate(-5px, 3px);
+    }
+    100% { 
+        background: linear-gradient(
+            to bottom,
+            transparent 0%, transparent 60%,
+            rgba(0,255,0,0.08) 60%, rgba(0,255,0,0.08) 63%,
+            transparent 63%
+        );
+        transform: translate(0);
+    }
+}
+
+/* text glitch */
+body.glitch h1 {
+    animation: textGlitch 0.2s steps(1) infinite;
+}
+
+body.glitch h1::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    color: #ff003c;
+    clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%);
+    animation: sliceRed 0.2s steps(1) infinite;
+}
+
+body.glitch h1::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%;
+    color: #00f7ff;
+    clip-path: polygon(0 62%, 100% 62%, 100% 100%, 0 100%);
+    animation: sliceCyan 0.2s steps(1) infinite;
+}
+
+@keyframes textGlitch {
+    0%,100% { transform: translate(0); }
+    25% { transform: translate(-6px, 2px) skewX(-8deg); }
+    50% { transform: translate(6px, -2px) skewX(8deg); }
+    75% { transform: translate(-3px, 3px); }
+}
+
+@keyframes sliceRed {
+    0%,100% { transform: translate(0); opacity: 0; }
+    25% { transform: translate(-10px, 0); opacity: 1; }
+    50% { transform: translate(10px, 0); opacity: 1; }
+    75% { transform: translate(-5px, 0); opacity: 1; }
+}
+
+@keyframes sliceCyan {
+    0%,100% { transform: translate(0); opacity: 0; }
+    25% { transform: translate(10px, 0); opacity: 1; }
+    50% { transform: translate(-10px, 0); opacity: 1; }
+    75% { transform: translate(5px, 0); opacity: 1; }
+}
